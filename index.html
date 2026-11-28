@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jelajah AR: Bentang Alam dan Mata Pencaharian</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AR-js-org/AR.js@3.4.7/aframe/build/aframe-ar.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, Arial, sans-serif; background: #eef6ff; color: #17324d; }
+    #panel { position: fixed; z-index: 5; top: 10px; left: 10px; right: 10px; max-width: 620px; margin: auto;
+      background: rgba(255,255,255,.96); border: 2px solid #b7d9f5; border-radius: 16px; padding: 12px; box-shadow: 0 3px 14px #183b5b33; }
+    h1 { font-size: 18px; margin: 0 0 4px; }
+    #desc { font-size: 13px; margin: 0 0 9px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+    button { border: 0; border-radius: 999px; padding: 8px 11px; background: #1769aa; color: white; font-weight: 700; font-size: 12px; }
+    button.active { background: #f0a51b; color: #2b260e; }
+    #status { font-size: 12px; margin-top: 8px; color: #38566f; }
+    #help { position: fixed; z-index: 5; bottom: 10px; left: 10px; right: 10px; margin: auto; max-width: 620px;
+      background: rgba(255,255,255,.94); border-radius: 12px; padding: 9px 12px; font-size: 12px; }
+    a-scene { position: fixed; inset: 0; }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <h1>🌏 Jelajah AR: Bentang Alam dan Mata Pencaharian</h1>
+    <p id="desc">Pilih bentang alam, lalu arahkan kamera ke marker HIRO.</p>
+    <div class="buttons">
+      <button class="active" data-scene="lowland">Dataran rendah</button>
+      <button data-scene="highland">Dataran tinggi</button>
+      <button data-scene="beach">Pantai</button>
+      <button data-scene="river">Sungai</button>
+    </div>
+    <div id="status">Menunggu kamera dan marker HIRO…</div>
+  </div>
+  <div id="help">Cara pakai: izinkan akses kamera → cetak/buka marker HIRO di perangkat lain → arahkan kamera ke marker. Gunakan tombol untuk mengganti materi.</div>
+
+  <a-scene embedded vr-mode-ui="enabled: false"
+    renderer="logarithmicDepthBuffer: true; colorManagement: true"
+    arjs="sourceType: webcam; debugUIEnabled: false;">
+    <a-assets>
+      <a-mixin id="tree" geometry="primitive: cone; radiusBottom: 0.45; radiusTop: 0; height: 1.1"
+        material="color: #23834a"></a-mixin>
+    </a-assets>
+    <a-marker preset="hiro" id="hiroMarker">
+      <a-entity id="world" position="0 0 0"></a-entity>
+      <a-text id="arTitle" value="Dataran rendah" align="center" color="#17324d"
+        position="0 1.65 0" width="4" scale="1 1 1"></a-text>
+      <a-text id="arInfo" value="Petani padi" align="center" color="#17324d"
+        position="0 1.35 0" width="3.5" scale=".8 .8 .8"></a-text>
+    </a-marker>
+    <a-entity camera></a-entity>
+  </a-scene>
+
+<script>
+const scenes = {
+ lowland: {
+  title:"DATARAN RENDAH", info:"Mata pencaharian: petani padi",
+  desc:"Permukaan relatif datar. Contoh pekerjaan: petani padi.",
+  ground:"#83c96b", objects:[
+   ["a-box",{position:"0 0.08 0",width:"2.4",height:".12",depth:"1.6",color:"#7acb58"}],
+   ["a-box",{position:"0 .16 0",width:"2.0",height:".04",depth:"1.2",color:"#5aa9d6"}],
+   ["a-box",{position:"-.65 .23 0",width:".65",height:".08",depth:".45",color:"#d6bd75"}],
+   ["a-cone",{position:".65 .42 -.15",radiusBottom:".24",radiusTop:".02",height:".6",color:"#2d9148"}],
+   ["a-box",{position:"0 .42 .45",width:".32",height:".42",depth:".28",color:"#d99b55"}],
+   ["a-cone",{position:"0 .72 .45",radiusBottom:".28",radiusTop:"0",height:".3",color:"#a64d35"}]
+  ]},
+ highland: {
+  title:"DATARAN TINGGI", info:"Mata pencaharian: petani sayur dan teh",
+  desc:"Wilayah lebih tinggi dan sejuk. Contoh pekerjaan: petani sayur dan teh.",
+  objects:[
+   ["a-cone",{position:"-.55 .55 0",radiusBottom:".8",radiusTop:"0",height:"1.25",color:"#5c9b70"}],
+   ["a-cone",{position:".5 .48 -.1",radiusBottom:".72",radiusTop:"0",height:"1.05",color:"#77b77c"}],
+   ["a-box",{position:"0 .12 .45",width:"2.2",height:".12",depth:".9",color:"#6b9c45"}],
+   ["a-box",{position:"-.55 .23 .45",width:".12",height:".12",depth:".8",color:"#b4d86a"}],
+   ["a-box",{position:"-.15 .23 .45",width:".12",height:".12",depth:".8",color:"#b4d86a"}],
+   ["a-box",{position:".25 .23 .45",width:".12",height:".12",depth:".8",color:"#b4d86a"}]
+  ]},
+ beach: {
+  title:"PANTAI", info:"Mata pencaharian: nelayan",
+  desc:"Wilayah pertemuan daratan dan laut. Contoh pekerjaan: nelayan.",
+  objects:[
+   ["a-box",{position:"0 .08 0",width:"2.4",height:".12",depth:"1.6",color:"#e9d18a"}],
+   ["a-box",{position:"0 .1",width:"2.4",height:".08",depth:".55",color:"#329ed0"}],
+   ["a-box",{position:"-.7 .18 .35",width:".75",height:".1",depth:".25",color:"#d64c38"}],
+   ["a-cone",{position:"-.7 .42 .35",radiusBottom:".3",radiusTop:"0",height:".35",color:"#f0c34c"}],
+   ["a-cylinder",{position:".65 .27 .25",radius:".07",height:".55",color:"#8c542e"}],
+   ["a-sphere",{position:".65 .62 .25",radius:".28",color:"#31904b"}]
+  ]},
+ river: {
+  title:"DAERAH SUNGAI", info:"Mata pencaharian: nelayan sungai dan petani",
+  desc:"Wilayah dilalui aliran sungai. Contoh pekerjaan: nelayan sungai dan petani.",
+  objects:[
+   ["a-box",{position:"0 .08 0",width:"2.4",height:".12",depth:"1.6",color:"#77b85b"}],
+   ["a-box",{position:"0 .16 0",width:".72",height:".04",depth:"1.6",color:"#399fd0"}],
+   ["a-box",{position:"-.85 .22 .35",width:".35",height:".15",depth:".35",color:"#888f96"}],
+   ["a-box",{position:".85 .22 -.3",width:".4",height:".17",depth:".4",color:"#888f96"}],
+   ["a-box",{position:".15 .28 .35",width:".7",height:".09",depth:".22",color:"#9b6338"}],
+   ["a-cone",{position:".15 .55 .35",radiusBottom:".2",radiusTop:".02",height:".4",color:"#398d4a"}]
+  ]}
+};
+const world = document.querySelector("#world");
+const title = document.querySelector("#arTitle");
+const info = document.querySelector("#arInfo");
+const desc = document.querySelector("#desc");
+const status = document.querySelector("#status");
+function showScene(key) {
+ const s = scenes[key];
+ world.innerHTML = "";
+ s.objects.forEach(([tag,attrs]) => {
+  const el = document.createElement(tag);
+  Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k,v));
+  world.appendChild(el);
+ });
+ title.setAttribute("value",s.title);
+ info.setAttribute("value",s.info);
+ desc.textContent = s.desc;
+ document.querySelectorAll("button[data-scene]").forEach(b => b.classList.toggle("active",b.dataset.scene===key));
+}
+document.querySelectorAll("button[data-scene]").forEach(b => b.addEventListener("click",()=>showScene(b.dataset.scene)));
+document.querySelector("#hiroMarker").addEventListener("markerFound",()=>status.textContent="Marker ditemukan! Amati model 3D di atas kartu.");
+document.querySelector("#hiroMarker").addEventListener("markerLost",()=>status.textContent="Marker belum terlihat. Arahkan kamera kembali ke marker HIRO.");
+showScene("lowland");
+</script>
+</body>
+</html>
