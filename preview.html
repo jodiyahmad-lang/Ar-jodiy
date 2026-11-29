@@ -1,24 +1,78 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Belajar Bentang Alam</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f1f8ff;color:#17324d}
-header{padding:22px 16px;background:#1769aa;color:white}header a{color:white}main{max-width:900px;margin:20px auto;padding:0 14px}
-h1{font-size:25px;margin:8px 0}.intro{line-height:1.5}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px #17324d18}
-.art{height:145px;display:flex;align-items:center;justify-content:center;font-size:70px}
-.low{background:linear-gradient(#a9defb 0 48%,#7fc56a 48%)}.high{background:linear-gradient(#bde7ff 0 45%,#6aa778 45%)}.beach{background:linear-gradient(#9edfff 0 48%,#f2d58c 48%)}.river{background:linear-gradient(#bde8ff 0 45%,#76bd72 45%)}
-.content{padding:15px}.content h2{margin:0 0 8px}.content p{line-height:1.45;margin:6px 0}
-.tag{display:inline-block;background:#e6f3ff;color:#1769aa;padding:5px 9px;border-radius:12px;font-size:12px;font-weight:bold}
-nav{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}nav a{background:#1769aa;color:white;text-decoration:none;padding:11px 15px;border-radius:22px;font-weight:bold}
-</style></head><body><header><a href="index.html">← Kembali ke halaman utama</a></header>
-<main><h1>📚 Belajar Bentang Alam dan Mata Pencaharian</h1>
-<p class="intro">Bentang alam adalah bentuk permukaan bumi. Kondisi alam dapat memengaruhi pekerjaan masyarakat di sekitarnya. Pelajari empat contohnya berikut ini.</p>
-<div class="grid">
-<article class="card"><div class="art low">🌾</div><div class="content"><span class="tag">DATARAN RENDAH</span><h2>Dataran Rendah</h2><p>Wilayah yang relatif datar dan biasanya memiliki lahan yang cocok untuk pertanian.</p><p><b>Mata pencaharian:</b> petani padi.</p></div></article>
-<article class="card"><div class="art high">⛰️</div><div class="content"><span class="tag">DATARAN TINGGI</span><h2>Dataran Tinggi</h2><p>Wilayah yang berada di tempat lebih tinggi dan umumnya berhawa lebih sejuk.</p><p><b>Mata pencaharian:</b> petani sayur dan teh.</p></div></article>
-<article class="card"><div class="art beach">🏖️</div><div class="content"><span class="tag">PANTAI</span><h2>Pantai</h2><p>Daerah pertemuan antara daratan dan laut. Banyak penduduk memanfaatkan hasil laut.</p><p><b>Mata pencaharian:</b> nelayan.</p></div></article>
-<article class="card"><div class="art river">🏞️</div><div class="content"><span class="tag">DAERAH SUNGAI</span><h2>Sungai</h2><p>Aliran air yang dapat dimanfaatkan untuk kebutuhan sehari-hari dan kegiatan ekonomi.</p><p><b>Mata pencaharian:</b> nelayan sungai dan petani.</p></div></article>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jelajah 3D Bentang Alam dan Mata Pencaharian</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eaf4fb;color:#17324d}
+header{background:linear-gradient(120deg,#145b91,#38a58f);color:#fff;padding:18px 16px}
+header a{color:#fff}h1{font-size:clamp(22px,5vw,32px);margin:10px 0 6px}
+main{max-width:1000px;margin:18px auto;padding:0 14px}.intro{line-height:1.55}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{border:0;border-radius:22px;padding:11px 15px;background:#fff;color:#145b91;font-weight:bold;box-shadow:0 2px 8px #1233;cursor:pointer}
+button.active{background:#145b91;color:white}
+#stage{height:min(62vw,520px);min-height:320px;background:linear-gradient(#9edcff,#e9f7ff 68%,#c5e4b0);border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 25px #17324d22}
+#stage canvas{display:block;width:100%;height:100%}.hint{position:absolute;left:12px;bottom:10px;background:#ffffffdf;padding:8px 11px;border-radius:12px;font-size:12px;z-index:2}
+.info{background:white;border-radius:16px;padding:17px;margin-top:14px;box-shadow:0 4px 14px #17324d18}
+.info h2{margin:0 0 8px;color:#145b91}.info p{line-height:1.55;margin:8px 0}
+.info h3{margin:14px 0 5px;font-size:16px}.info ul{padding-left:20px;margin:7px 0}.info li{margin:6px 0;line-height:1.45}
+.job{display:inline-block;background:#e6f5e9;color:#226b3d;padding:8px 12px;border-radius:12px;font-weight:bold}
+nav{margin:18px 0}nav a{display:inline-block;background:#e9a52b;color:#302300;text-decoration:none;padding:11px 15px;border-radius:22px;font-weight:bold}
+@media(max-width:520px){#stage{min-height:290px;height:72vw}}
+</style></head><body>
+<header><a href="index.html">← Kembali ke halaman utama</a><h1>🌏 Jelajah 3D Bentang Alam</h1>
+<p>Kenali ciri-ciri bentang alam dan hubungan lingkungan dengan mata pencaharian penduduk.</p></header>
+<main>
+<p class="intro">Pilih salah satu bentang alam. Kamu dapat memutar tampilan 3D dengan menggeser layar dan memperbesar atau memperkecilnya dengan gerakan dua jari.</p>
+<div class="toolbar">
+<button class="active" data-scene="low">Dataran Rendah</button><button data-scene="high">Dataran Tinggi</button><button data-scene="beach">Pantai</button><button data-scene="river">Sungai</button>
 </div>
-<nav><a href="ar.html">📷 Coba Mode AR</a></nav>
-</main></body></html>
+<div id="stage"><div class="hint">Geser untuk memutar • Cubit untuk zoom</div></div>
+<section class="info">
+<h2 id="title">Dataran Rendah</h2>
+<p id="definition"></p>
+<h3>Ciri-ciri</h3><ul id="features"></ul>
+<h3>Mata pencaharian masyarakat</h3><p class="job" id="job"></p>
+<p id="reason"></p>
+<h3>Contoh kegiatan</h3><p id="activity"></p>
+</section>
+<nav><a href="ar.html">📷 Coba Pengalaman AR</a></nav>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+const stage=document.querySelector('#stage'),scene=new THREE.Scene();
+scene.background=new THREE.Color(0x9edcff);scene.fog=new THREE.Fog(0x9edcff,28,65);
+const camera=new THREE.PerspectiveCamera(45,stage.clientWidth/stage.clientHeight,.1,150);camera.position.set(14,12,19);
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;stage.appendChild(renderer.domElement);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,2,0);controls.maxPolarAngle=Math.PI*.48;
+scene.add(new THREE.HemisphereLight(0xffffff,0x66805b,2));const sun=new THREE.DirectionalLight(0xffffff,2.3);sun.position.set(-8,18,10);sun.castShadow=true;scene.add(sun);
+const mat=(c,r=1)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const green=mat(0x70b85a),soil=mat(0x987344),water=mat(0x258fca,.35),sand=mat(0xe7d08c),leaf=mat(0x31864c),wood=mat(0x79502e),white=mat(0xf3f0df),red=mat(0xc95a42);
+const group=new THREE.Group();scene.add(group);
+function mesh(g,m,x,y,z,sx=1,sy=1,sz=1){const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;group.add(o);return o}
+function box(x,y,z,sx,sy,sz,m){return mesh(new THREE.BoxGeometry(sx,sy,sz),m,x,y,z)}
+function hill(x,z,sx,sy,sz,m){return mesh(new THREE.ConeGeometry(1,1,6),m,x,sy/2,z,sx,sy,sz)}
+function tree(x,z,s=1){mesh(new THREE.CylinderGeometry(.12*s,.18*s,1.1*s,7),wood,x,.55*s,z);mesh(new THREE.SphereGeometry(.75*s,10,8),leaf,x,1.35*s,z,1,1.1,1)}
+function house(x,z){box(x,.65,z,1.7,1.25,1.4,white);const r=mesh(new THREE.ConeGeometry(1.25,.8,4),red,x,1.65,z);r.rotation.y=Math.PI/4}
+function person(x,z){mesh(new THREE.CylinderGeometry(.16,.19,.65,8),red,x,.72,z);mesh(new THREE.SphereGeometry(.19,10,8),mat(0xd9a477),x,1.18,z);box(x,.25,z,.16,.5,.18,mat(0x34445a))}
+function boat(x,z){const b=mesh(new THREE.ConeGeometry(.7,2,4),wood,x,.25,z,1,.35,.55);b.rotation.z=Math.PI/2;box(x,.85,z,.08,1.2,.08,white)}
+function clear(){while(group.children.length){const o=group.children.pop();if(o.geometry)o.geometry.dispose()}}
+function ground(m=green){box(0,-.35,0,24,.7,20,m)}
+function build(t){clear();scene.background.set(t==='beach'?0x9bdfff:0x9edcff);scene.fog.color.copy(scene.background);
+if(t==='low'){ground(green);for(let i=-2;i<=2;i++){box(i*3,.04,-2,2.7,.12,8,soil);for(let j=-5;j<=1;j+=1.1)for(let k=-1;k<=1;k++)mesh(new THREE.CylinderGeometry(.025,.025,.65,5),leaf,i*3+k*.35,.45,j)}house(-7,5);tree(7,5);tree(8,2);person(-4,1);box(0,.1,7,24,.2,.6,water)}
+if(t==='high'){ground(green);hill(-5,1,10,8,9,mat(0x668e68));hill(2,0,12,11,10,mat(0x477b59));hill(7,3,8,7,7,mat(0x789c70));for(let i=-2;i<=2;i++)for(let j=-2;j<=2;j++)tree(i*2.2-4,j*2.1,.7);house(6,6);person(4,4)}
+if(t==='beach'){ground(sand);box(0,-.02,-6,24,.18,9,water);box(0,-.01,-1,24,.16,2,mat(0x3ba5d1));for(let i=0;i<6;i++)tree(-9+i*3,5+(i%2)*1.5,.8);house(-7,1);boat(3,-4);boat(7,-6);person(-2,2)}
+if(t==='river'){ground(green);box(0,-.03,0,5,.18,22,water);for(let i=-2;i<=2;i++){tree(-8+i*.8,-6,.8);tree(7+i*.8,5,.8)}house(-7,5);box(7,.02,-4,5,.14,4,soil);person(3,1);boat(-1,-5)}
+}
+const data={
+low:{title:'Dataran Rendah',definition:'Dataran rendah adalah wilayah daratan yang relatif datar dan berada pada ketinggian lebih rendah dibandingkan daerah pegunungan.',features:['Permukaan tanah cenderung datar atau sedikit bergelombang.','Banyak wilayah dimanfaatkan untuk permukiman, sawah, perkebunan, dan kegiatan perdagangan.','Akses transportasi umumnya lebih mudah dibangun.'],job:'Petani padi',reason:'Lahan yang relatif datar dan ketersediaan air di beberapa wilayah mendukung kegiatan persawahan. Karena itu, sebagian penduduk bekerja sebagai petani padi.',activity:'Mengolah tanah, menanam bibit padi, mengairi sawah, merawat tanaman, dan memanen padi.'},
+high:{title:'Dataran Tinggi',definition:'Dataran tinggi adalah wilayah daratan yang berada pada ketinggian lebih tinggi daripada daerah sekitarnya. Udara di banyak dataran tinggi terasa lebih sejuk.',features:['Berada di wilayah yang lebih tinggi.','Suhu udara di banyak tempat cenderung lebih sejuk.','Memiliki lereng dan lahan yang dapat dimanfaatkan untuk perkebunan atau pertanian tertentu.'],job:'Petani sayur dan teh',reason:'Suhu yang lebih sejuk dan kondisi lahan di wilayah tertentu cocok untuk menanam berbagai sayuran serta tanaman teh.',activity:'Menyiapkan lahan, menanam sayuran, merawat kebun teh, memetik daun teh, dan memanen hasil kebun.'},
+beach:{title:'Pantai',definition:'Pantai adalah wilayah pertemuan antara daratan dan laut. Lingkungan pantai memiliki pasir atau bentuk pesisir lainnya serta dipengaruhi kondisi laut.',features:['Berada di tepi laut.','Memiliki lingkungan pesisir seperti pasir, air laut, dan ombak.','Sumber daya laut dapat dimanfaatkan oleh masyarakat sekitar.'],job:'Nelayan',reason:'Masyarakat yang tinggal di wilayah pantai dapat memanfaatkan ikan dan hasil laut sebagai sumber mata pencaharian.',activity:'Melaut, menangkap ikan, membawa hasil tangkapan ke darat, dan menjual ikan di pasar.'},
+river:{title:'Daerah Sungai',definition:'Sungai adalah aliran air alami yang mengalir dari wilayah lebih tinggi menuju wilayah lebih rendah dan dapat dimanfaatkan oleh masyarakat.',features:['Memiliki aliran air yang memanjang.','Air sungai dapat dimanfaatkan untuk irigasi dan kebutuhan tertentu.','Di beberapa tempat, sungai menjadi habitat ikan dan jalur transportasi lokal.'],job:'Nelayan sungai dan petani',reason:'Sebagian masyarakat menangkap ikan di sungai. Air sungai juga dapat membantu mengairi lahan pertanian jika dikelola dengan baik.',activity:'Menangkap ikan di sungai, menjaga kebersihan sungai, serta mengalirkan air untuk mengairi sawah.'}
+};
+function show(t){const d=data[t];document.querySelector('#title').textContent=d.title;document.querySelector('#definition').textContent=d.definition;document.querySelector('#features').innerHTML=d.features.map(x=>'<li>'+x+'</li>').join('');document.querySelector('#job').textContent=d.job;document.querySelector('#reason').textContent=d.reason;document.querySelector('#activity').textContent=d.activity;build(t)}
+document.querySelectorAll('button[data-scene]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('button').forEach(x=>x.classList.remove('active'));b.classList.add('active');show(b.dataset.scene)}));
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(stage);
+function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera)}animate();
+</script></body></html>
