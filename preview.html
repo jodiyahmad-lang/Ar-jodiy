@@ -38,9 +38,12 @@ nav{margin:18px 0}nav a{display:inline-block;background:#e9a52b;color:#302300;te
 </section>
 <nav><a href="ar.html">📷 Coba Pengalaman AR</a></nav>
 </main>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 const stage=document.querySelector('#stage'),scene=new THREE.Scene();
 scene.background=new THREE.Color(0x9edcff);scene.fog=new THREE.Fog(0x9edcff,28,65);
 const camera=new THREE.PerspectiveCamera(45,stage.clientWidth/stage.clientHeight,.1,150);camera.position.set(14,12,19);
